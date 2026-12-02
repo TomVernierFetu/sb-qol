@@ -52,7 +52,7 @@ object SbQolMod : ClientModInitializer {
             CrystalHollowsChestHelper.onWorldJoin()
             AutoUpdater.consumePendingNotification()?.let { ver ->
                 mc.gui.hud.chat.addClientSystemMessage(
-                    Component.literal("§a[SB QoL]§f Mise a jour $ver telechargee ! Active au prochain lancement.")
+                    Component.literal("§a[SB QoL]§f Update $ver downloaded! Active on next launch.")
                 )
             }
         }
@@ -71,34 +71,34 @@ object SbQolMod : ClientModInitializer {
                     .then(ClientCommands.literal("toggle").executes { ctx ->
                         QolConfig.data.enabled = !QolConfig.data.enabled
                         QolConfig.save()
-                        val state = if (QolConfig.data.enabled) "Active" else "Desactive"
+                        val state = if (QolConfig.data.enabled) "Enabled" else "Disabled"
                         ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Mod $state"))
                         1
                     })
                     .then(ClientCommands.literal("chest").executes { ctx ->
                         QolConfig.data.leftClickPowderChests = !QolConfig.data.leftClickPowderChests
                         QolConfig.save()
-                        val state = if (QolConfig.data.leftClickPowderChests) "Active" else "Desactive"
-                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Clic gauche coffres: $state"))
+                        val state = if (QolConfig.data.leftClickPowderChests) "Enabled" else "Disabled"
+                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Left-click chests: $state"))
                         1
                     })
                     .then(ClientCommands.literal("chonly").executes { ctx ->
                         QolConfig.data.onlyCrystalHollows = !QolConfig.data.onlyCrystalHollows
                         QolConfig.save()
-                        val state = if (QolConfig.data.onlyCrystalHollows) "Crystal Hollows uniquement" else "Partout dans SkyBlock"
-                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Zone coffres: $state"))
+                        val state = if (QolConfig.data.onlyCrystalHollows) "Crystal Hollows only" else "Anywhere in SkyBlock"
+                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Chest scope: $state"))
                         1
                     })
                     .then(ClientCommands.literal("etherwarp").executes { ctx ->
                         QolConfig.data.leftClickEtherwarp = !QolConfig.data.leftClickEtherwarp
                         QolConfig.save()
-                        val state = if (QolConfig.data.leftClickEtherwarp) "Active" else "Desactive"
-                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Clic gauche Etherwarp: $state"))
+                        val state = if (QolConfig.data.leftClickEtherwarp) "Enabled" else "Disabled"
+                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Left-click Etherwarp: $state"))
                         1
                     })
                     .then(ClientCommands.literal("update").executes { ctx ->
                         val mc = ctx.source.client
-                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Verification des mises a jour..."))
+                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Checking for updates..."))
                         AutoUpdater.checkAsync { msg ->
                             mc.execute {
                                 mc.gui.hud.chat.addClientSystemMessage(Component.literal("§a[SB QoL]§f $msg"))

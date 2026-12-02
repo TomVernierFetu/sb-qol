@@ -18,15 +18,15 @@ object QolScreens {
         repoUrl = "https://github.com/TomVernierFetu/sb-qol",
         configTarget = "sb-qol.json",
         tips = listOf(
-            "Tape /sbqol pour ouvrir ce menu ou /sbqol config pour aller direct aux options.",
-            "En Crystal Hollows, garde clic gauche maintenu en minant pour ouvrir les coffres de powder.",
-            "En tenant ton AOTV (avec Etherwarp) et en sneak, fais clic gauche pour Etherwarp.",
-            "L'auto-updater verifie les nouvelles releases GitHub a chaque lancement du jeu.",
-            "Utilise /sbqol chonly pour autoriser le clic gauche coffres partout dans SkyBlock."
+            "Type /sbqol to open this menu or /sbqol config to jump straight to settings.",
+            "Hold Left Click while mining in Crystal Hollows to open powder chests.",
+            "Hold an AOTV/AOTE (with Etherwarp) and sneak, then Left Click to Etherwarp.",
+            "AutoUpdater checks GitHub Releases on startup after Fabric finishes loading.",
+            "Use /sbqol chonly to allow left-click powder chests anywhere in SkyBlock."
         ),
         statusProvider = {
-            val state = if (QolConfig.data.enabled) "§aActive" else "§cDesactive"
-            "§7Etat : $state"
+            val state = if (QolConfig.data.enabled) "§aEnabled" else "§cDisabled"
+            "§7Status: $state"
         },
         onCheckUpdate = { onResult -> AutoUpdater.checkAsync(onResult) }
     )
@@ -36,7 +36,7 @@ object QolScreens {
 
     fun createConfigScreen(parent: Screen?): Screen {
         val cfg = QolConfig.data
-        var updateBadge = AutoUpdater.downloadedVersion?.let { "MAJ $it prete" } ?: currentVersion()
+        var updateBadge = AutoUpdater.downloadedVersion?.let { "Update $it ready" } ?: currentVersion()
 
         val categories = listOf(
             ConfigCategory(
@@ -45,9 +45,9 @@ object QolScreens {
                 nodes = listOf(
                     ConfigNode.Option(
                         ConfigOption.Action(
-                            title = "SB QoL Menu Principal",
-                            description = "Ouvre l'ecran d'accueil general avec les liens GitHub, dossiers et astuces.",
-                            buttonLabel = { "Ouvrir" },
+                            title = "SB QoL Main Menu",
+                            description = "Open the main screen with GitHub links, folders and tips.",
+                            buttonLabel = { "Open" },
                             onPress = {
                                 val mc = Minecraft.getInstance()
                                 if (parent is ModMainScreen) {
@@ -60,16 +60,16 @@ object QolScreens {
                     ),
                     ConfigNode.Option(
                         ConfigOption.Toggle(
-                            title = "Activer SB QoL",
-                            description = "Interrupteur global du mod. Desactive toutes les aides QoL sans redemarrer le jeu.",
+                            title = "Enable SB QoL",
+                            description = "Master switch for all QoL helpers without restarting Minecraft.",
                             getter = { cfg.enabled },
                             setter = { cfg.enabled = it }
                         )
                     ),
                     ConfigNode.Option(
                         ConfigOption.Action(
-                            title = "Reinitialiser la config",
-                            description = "Remet toutes les options de SB QoL a leurs valeurs par defaut.",
+                            title = "Reset Config",
+                            description = "Restore all SB QoL options to their default values.",
                             buttonLabel = { "Reset" },
                             onPress = { QolConfig.resetToDefaults() }
                         )
@@ -87,21 +87,21 @@ object QolScreens {
                         children = listOf(
                             ConfigNode.Group(
                                 id = "chests",
-                                title = "Coffres",
+                                title = "Chests",
                                 defaultExpanded = true,
                                 children = listOf(
                                     ConfigNode.Option(
                                         ConfigOption.Toggle(
-                                            title = "Clic Gauche Coffres Powder",
-                                            description = "Ouvre les coffres de powder au clic gauche (ou en maintenant le clic pendant le minage) avec Great Explorer 20.",
+                                            title = "Left-Click Powder Chests",
+                                            description = "Open powder chests by left-clicking (or holding Left Click while mining) with Great Explorer 20.",
                                             getter = { cfg.leftClickPowderChests },
                                             setter = { cfg.leftClickPowderChests = it }
                                         )
                                     ),
                                     ConfigNode.Option(
                                         ConfigOption.Toggle(
-                                            title = "Crystal Hollows Uniquement",
-                                            description = "Limite l'ouverture clic gauche aux zones Crystal Hollows et Crystal Nucleus pour ne pas bloquer le cassage de coffres ailleurs.",
+                                            title = "Crystal Hollows Only",
+                                            description = "Restrict left-click chest opening to Crystal Hollows and Crystal Nucleus.",
                                             getter = { cfg.onlyCrystalHollows },
                                             setter = { cfg.onlyCrystalHollows = it }
                                         )
@@ -114,7 +114,7 @@ object QolScreens {
             ),
             ConfigCategory(
                 id = "movement",
-                name = "Deplacement",
+                name = "Movement",
                 nodes = listOf(
                     ConfigNode.Group(
                         id = "etherwarp",
@@ -123,16 +123,16 @@ object QolScreens {
                         children = listOf(
                             ConfigNode.Option(
                                 ConfigOption.Toggle(
-                                    title = "Clic Gauche Etherwarp",
-                                    description = "Declenche Etherwarp au clic gauche avec un AOTV/AOTE (Ether Transmission) ou Etherwarp Conduit.",
+                                    title = "Left-Click Etherwarp",
+                                    description = "Trigger Etherwarp on Left Click when holding an AOTV/AOTE (Ether Transmission) or Etherwarp Conduit.",
                                     getter = { cfg.leftClickEtherwarp },
                                     setter = { cfg.leftClickEtherwarp = it }
                                 )
                             ),
                             ConfigNode.Option(
                                 ConfigOption.Toggle(
-                                    title = "Sneak Requis",
-                                    description = "Exige d'etre accroupi pour convertir le clic gauche en Etherwarp (evite les TP involontaires hors sneak).",
+                                    title = "Require Sneak",
+                                    description = "Require sneaking so Left Click only triggers Etherwarp intentionally.",
                                     getter = { cfg.etherwarpRequireSneak },
                                     setter = { cfg.etherwarpRequireSneak = it }
                                 )
@@ -143,34 +143,34 @@ object QolScreens {
             ),
             ConfigCategory(
                 id = "updates",
-                name = "Mises a jour",
+                name = "Updates",
                 nodes = listOf(
                     ConfigNode.Option(
                         ConfigOption.Info(
-                            title = "Statut de version",
-                            description = "Version actuelle installee sur cette instance Fabric 26.2.",
+                            title = "Version Status",
+                            description = "Currently installed mod version on Fabric 26.2.",
                             badgeProvider = { updateBadge }
                         )
                     ),
                     ConfigNode.Option(
                         ConfigOption.Cycle(
-                            title = "Canal de mise a jour",
-                            description = "Stable : uniquement les versions validees. Beta : recoit aussi les builds de test (-beta) des qu'ils sortent.",
+                            title = "Update Channel",
+                            description = "Stable: validated releases only. Beta: also receives test (-beta) builds.",
                             valueLabel = { if (QolConfig.isBetaChannel()) "Beta" else "Stable" },
                             onCycle = { QolConfig.toggleUpdateChannel() }
                         )
                     ),
                     ConfigNode.Option(
                         ConfigOption.Action(
-                            title = "Verifier les mises a jour",
-                            description = "Interroge GitHub Releases selon le canal choisi et telecharge la derniere version disponible.",
-                            buttonLabel = { "Verifier" },
+                            title = "Check for Updates",
+                            description = "Check GitHub Releases for the selected channel and download if newer.",
+                            buttonLabel = { "Check" },
                             onPress = {
-                                updateBadge = "Verification..."
+                                updateBadge = "Checking..."
                                 AutoUpdater.checkAsync { msg ->
                                     Minecraft.getInstance().execute {
-                                        updateBadge = AutoUpdater.downloadedVersion?.let { "MAJ $it prete" }
-                                            ?: if (msg.contains("a jour", ignoreCase = true)) "A jour" else "Erreur"
+                                        updateBadge = AutoUpdater.downloadedVersion?.let { "Update $it ready" }
+                                            ?: if (msg.contains("up to date", ignoreCase = true)) "Up to date" else "Error"
                                     }
                                 }
                             }
