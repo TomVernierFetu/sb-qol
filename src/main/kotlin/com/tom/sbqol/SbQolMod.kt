@@ -11,7 +11,9 @@ import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionResult
 
 object SbQolMod : ClientModInitializer {
-    private var openScreenNextTick = false
+    private enum class PendingScreen { NONE, MAIN, CONFIG }
+
+    private var pendingScreen = PendingScreen.NONE
 
     override fun onInitializeClient() {
         QolConfig.load()
@@ -29,9 +31,16 @@ object SbQolMod : ClientModInitializer {
         }
 
         ClientTickEvents.END_CLIENT_TICK.register { mc ->
-            if (openScreenNextTick) {
-                openScreenNextTick = false
-                mc.gui.setScreen(QolConfigScreen(null))
+            when (pendingScreen) {
+                PendingScreen.MAIN -> {
+                    pendingScreen = PendingScreen.NONE
+                    mc.gui.setScreen(QolScreens.createMainScreen(null))
+                }
+                PendingScreen.CONFIG -> {
+                    pendingScreen = PendingScreen.NONE
+                    mc.gui.setScreen(QolScreens.createConfigScreen(null))
+                }
+                PendingScreen.NONE -> Unit
             }
             CrystalHollowsChestHelper.onClientTick(mc)
         }
@@ -49,9 +58,13 @@ object SbQolMod : ClientModInitializer {
             dispatcher.register(
                 ClientCommands.literal("sbqol")
                     .executes {
-                        openScreenNextTick = true
+                        pendingScreen = PendingScreen.MAIN
                         1
                     }
+                    .then(ClientCommands.literal("config").executes {
+                        pendingScreen = PendingScreen.CONFIG
+                        1
+                    })
                     .then(ClientCommands.literal("toggle").executes { ctx ->
                         QolConfig.data.enabled = !QolConfig.data.enabled
                         QolConfig.save()

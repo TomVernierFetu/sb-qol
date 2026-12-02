@@ -5,6 +5,6 @@ import com.terraformersmc.modmenu.api.ModMenuApi
 
 class ModMenuIntegration : ModMenuApi {
     override fun getModConfigScreenFactory(): ConfigScreenFactory<*> = ConfigScreenFactory { parent ->
-        QolConfigScreen(parent)
+        QolScreens.createMainScreen(parent)
     }
 }

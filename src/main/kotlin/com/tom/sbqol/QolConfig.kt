@@ -37,4 +37,11 @@ object QolConfig {
             Files.writeString(configPath, gson.toJson(data), StandardCharsets.UTF_8)
         }
     }
+
+    fun resetToDefaults() {
+        data.enabled = true
+        data.leftClickPowderChests = true
+        data.onlyCrystalHollows = true
+        save()
+    }
 }
