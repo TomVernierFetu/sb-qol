@@ -17,7 +17,7 @@ object SbQolMod : ClientModInitializer {
     private var pendingScreen = PendingScreen.NONE
 
     override fun onInitializeClient() {
-        QolConfig.load()
+        runCatching { QolConfig.load() }
         ClientLifecycleEvents.CLIENT_STARTED.register {
             AutoUpdater.checkAsync()
         }

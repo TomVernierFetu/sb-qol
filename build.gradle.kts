@@ -20,6 +20,7 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
 
     compileOnly("com.terraformersmc:modmenu:${property("modmenu_version")}")
+    testImplementation(kotlin("test-junit5"))
 }
 
 tasks {
@@ -40,6 +41,10 @@ tasks {
         targetCompatibility = "25"
         options.encoding = "UTF-8"
         options.compilerArgs.addAll(listOf("-Xlint:deprecation", "-Xlint:unchecked"))
+    }
+
+    test {
+        useJUnitPlatform()
     }
 }
 
