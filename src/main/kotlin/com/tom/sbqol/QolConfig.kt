@@ -9,7 +9,8 @@ import java.nio.file.Path
 data class QolData(
     var enabled: Boolean = true,
     var leftClickPowderChests: Boolean = true,
-    var onlyCrystalHollows: Boolean = true
+    var onlyCrystalHollows: Boolean = true,
+    var updateChannel: String = "stable"
 )
 
 object QolConfig {
@@ -36,6 +37,14 @@ object QolConfig {
             Files.createDirectories(configPath.parent)
             Files.writeString(configPath, gson.toJson(data), StandardCharsets.UTF_8)
         }
+    }
+
+    fun isBetaChannel(): Boolean = data.updateChannel.equals("beta", ignoreCase = true)
+
+    fun toggleUpdateChannel(): String {
+        data.updateChannel = if (isBetaChannel()) "stable" else "beta"
+        save()
+        return data.updateChannel
     }
 
     fun resetToDefaults() {
