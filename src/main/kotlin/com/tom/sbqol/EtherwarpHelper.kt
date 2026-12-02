@@ -44,6 +44,7 @@ object EtherwarpHelper {
         lastTriggerMs = now
 
         gameMode.useItem(player, InteractionHand.MAIN_HAND)
+        player.swing(InteractionHand.MAIN_HAND)
         return true
     }
 
