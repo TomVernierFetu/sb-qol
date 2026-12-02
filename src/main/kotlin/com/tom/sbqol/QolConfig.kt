@@ -10,6 +10,8 @@ data class QolData(
     var enabled: Boolean = true,
     var leftClickPowderChests: Boolean = true,
     var onlyCrystalHollows: Boolean = true,
+    var leftClickEtherwarp: Boolean = true,
+    var etherwarpRequireSneak: Boolean = true,
     var updateChannel: String = "stable"
 )
 
@@ -51,6 +53,8 @@ object QolConfig {
         data.enabled = true
         data.leftClickPowderChests = true
         data.onlyCrystalHollows = true
+        data.leftClickEtherwarp = true
+        data.etherwarpRequireSneak = true
         save()
     }
 }

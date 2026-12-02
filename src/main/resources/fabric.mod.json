@@ -23,6 +23,9 @@
       }
     ]
   },
+  "mixins": [
+    "sb-qol.mixins.json"
+  ],
   "depends": {
     "minecraft": "${minecraft_version_range}",
     "fabricloader": ">=${loader_version}",

@@ -20,6 +20,7 @@ object QolScreens {
         tips = listOf(
             "Tape /sbqol pour ouvrir ce menu ou /sbqol config pour aller direct aux options.",
             "En Crystal Hollows, garde clic gauche maintenu en minant pour ouvrir les coffres de powder.",
+            "En tenant ton AOTV (avec Etherwarp) et en sneak, fais clic gauche pour Etherwarp.",
             "L'auto-updater verifie les nouvelles releases GitHub a chaque lancement du jeu.",
             "Utilise /sbqol chonly pour autoriser le clic gauche coffres partout dans SkyBlock."
         ),
@@ -105,6 +106,35 @@ object QolScreens {
                                             setter = { cfg.onlyCrystalHollows = it }
                                         )
                                     )
+                                )
+                            )
+                        )
+                    )
+                )
+            ),
+            ConfigCategory(
+                id = "movement",
+                name = "Deplacement",
+                nodes = listOf(
+                    ConfigNode.Group(
+                        id = "etherwarp",
+                        title = "Etherwarp",
+                        defaultExpanded = true,
+                        children = listOf(
+                            ConfigNode.Option(
+                                ConfigOption.Toggle(
+                                    title = "Clic Gauche Etherwarp",
+                                    description = "Declenche Etherwarp au clic gauche avec un AOTV/AOTE (Ether Transmission) ou Etherwarp Conduit.",
+                                    getter = { cfg.leftClickEtherwarp },
+                                    setter = { cfg.leftClickEtherwarp = it }
+                                )
+                            ),
+                            ConfigNode.Option(
+                                ConfigOption.Toggle(
+                                    title = "Sneak Requis",
+                                    description = "Exige d'etre accroupi pour convertir le clic gauche en Etherwarp (evite les TP involontaires hors sneak).",
+                                    getter = { cfg.etherwarpRequireSneak },
+                                    setter = { cfg.etherwarpRequireSneak = it }
                                 )
                             )
                         )

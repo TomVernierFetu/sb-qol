@@ -86,6 +86,13 @@ object SbQolMod : ClientModInitializer {
                         ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Zone coffres: $state"))
                         1
                     })
+                    .then(ClientCommands.literal("etherwarp").executes { ctx ->
+                        QolConfig.data.leftClickEtherwarp = !QolConfig.data.leftClickEtherwarp
+                        QolConfig.save()
+                        val state = if (QolConfig.data.leftClickEtherwarp) "Active" else "Desactive"
+                        ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Clic gauche Etherwarp: $state"))
+                        1
+                    })
                     .then(ClientCommands.literal("update").executes { ctx ->
                         val mc = ctx.source.client
                         ctx.source.sendFeedback(Component.literal("§a[SB QoL]§f Verification des mises a jour..."))
